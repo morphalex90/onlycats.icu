@@ -6,7 +6,8 @@ const SITE = 'https://onlycats.icu'
 
 export default function About() {
     const title = 'About OnlyCats: Who We Are'
-    const description = 'OnlyCats is a free cat-photo gallery built by Mor. Learn who runs the site, where the photos come from, and how to get in touch.'
+    const description =
+        'OnlyCats is a free cat-photo gallery built by Mor. Learn who runs the site, where the photos come from, and how to get in touch.'
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -45,14 +46,14 @@ export default function About() {
                         <article className="content">
                             <h1 className="content__title">About OnlyCats</h1>
                             <p className="content__lead">
-                                OnlyCats is a free, no-signup gallery of cat photos. The idea is simple: whenever you need a
-                                dose of cats, this is the fastest place to get one.
+                                OnlyCats is a free, no-signup gallery of cat photos. The idea is simple: whenever you need a dose of cats, this is the
+                                fastest place to get one.
                             </p>
 
                             <h2 className="content__subtitle">Who runs this site</h2>
                             <p>
-                                OnlyCats is built and maintained by Mor, a web developer. It is an independent, personal project, not a company, not an AI content
-                                farm. Real person, real cats.
+                                OnlyCats is built and maintained by Mor, a web developer. It is an independent, personal project, not a company, not
+                                an AI content farm. Real person, real cats.
                             </p>
 
                             <h2 className="content__subtitle">Where the photos come from</h2>
@@ -61,8 +62,8 @@ export default function About() {
                                 <a href="https://thecatapi.com" target="_blank" rel="noreferrer">
                                     TheCatAPI
                                 </a>
-                                , an open community cat-image API. Breed facts (temperament, origin, life span) are sourced
-                                from TheCatAPI and linked back to Wikipedia on each breed page.
+                                , an open community cat-image API. Breed facts (temperament, origin, life span) are sourced from TheCatAPI and linked
+                                back to Wikipedia on each breed page.
                             </p>
 
                             <h2 className="content__subtitle">Get in touch</h2>

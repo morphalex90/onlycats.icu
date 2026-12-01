@@ -82,10 +82,7 @@ export default function Header() {
                             <ul className="header__breeds__list">
                                 {breeds.map((breed: Breed) => (
                                     <li key={breed.id}>
-                                        <Link
-                                            href={'/breed/' + breed.id}
-                                            className={router.asPath === '/breed/' + breed.id ? 'is-active' : ''}
-                                        >
+                                        <Link href={'/breed/' + breed.id} className={router.asPath === '/breed/' + breed.id ? 'is-active' : ''}>
                                             {breed.name}
                                         </Link>
                                     </li>

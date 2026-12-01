@@ -58,8 +58,7 @@ export default function CategoryPage({ category, initialCats }: Props) {
                         <article className="content">
                             <h1 className="content__title">Cats with {label}</h1>
                             <p className="content__lead">
-                                Every cat below is wearing or paired with {category.name}. Hit &ldquo;Get new cats&rdquo; for a
-                                fresh set any time.
+                                Every cat below is wearing or paired with {category.name}. Hit &ldquo;Get new cats&rdquo; for a fresh set any time.
                             </p>
                         </article>
                         <Cats category={id} initialCats={initialCats} />

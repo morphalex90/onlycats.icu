@@ -1,7 +1,7 @@
 import axios from 'axios'
 import type { NextApiRequest, NextApiResponse } from 'next'
 
-const Telegram = async (req: NextApiRequest, res: NextApiResponse) => {
+const Telegram = async (_req: NextApiRequest, res: NextApiResponse) => {
     const apiToken = process.env.TELEGRAM_API_TOKEN
     const chatId = '@OnlyCatsIcu'
 

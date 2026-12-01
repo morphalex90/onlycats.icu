@@ -1,9 +1,9 @@
+import type { GetStaticPaths, GetStaticProps } from 'next'
+import Head from 'next/head'
 import Cats from '@/components/Cats'
 import Layout from '@/components/Layout'
 import { getCategories, getCategory, getCats } from '@/lib/catApi'
-import { Cat, Category } from '@/types'
-import { GetStaticPaths, GetStaticProps } from 'next'
-import Head from 'next/head'
+import type { Cat, Category } from '@/types'
 
 const SITE = 'https://onlycats.icu'
 

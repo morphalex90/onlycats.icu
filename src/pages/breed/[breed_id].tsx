@@ -1,9 +1,9 @@
+import type { GetStaticPaths, GetStaticProps } from 'next'
+import Head from 'next/head'
 import Cats from '@/components/Cats'
 import Layout from '@/components/Layout'
 import { getBreed, getBreeds, getCats } from '@/lib/catApi'
-import { Breed, Cat } from '@/types'
-import { GetStaticPaths, GetStaticProps } from 'next'
-import Head from 'next/head'
+import type { Breed, Cat } from '@/types'
 
 const SITE = 'https://onlycats.icu'
 
@@ -72,7 +72,8 @@ export default function BreedPage({ breed, initialCats }: Props) {
                     </>
                 )}
 
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+                {/* biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD, '<' escaped below */}
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
             </Head>
             <Layout>
                 <section className="section">

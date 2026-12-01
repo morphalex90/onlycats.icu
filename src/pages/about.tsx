@@ -1,6 +1,6 @@
-import Layout from '@/components/Layout'
 import Head from 'next/head'
 import Link from 'next/link'
+import Layout from '@/components/Layout'
 
 const SITE = 'https://onlycats.icu'
 
@@ -38,7 +38,8 @@ export default function About() {
                 <meta name="twitter:title" content={title} />
                 <meta name="twitter:description" content={description} />
 
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+                {/* biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD, '<' escaped below */}
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
             </Head>
             <Layout>
                 <section className="section">

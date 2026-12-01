@@ -1,5 +1,5 @@
+import type { GetServerSideProps } from 'next'
 import { getBreeds, getCategories } from '@/lib/catApi'
-import { GetServerSideProps } from 'next'
 
 const SITE = 'https://onlycats.icu'
 

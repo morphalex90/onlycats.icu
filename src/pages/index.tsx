@@ -1,10 +1,10 @@
+import type { GetStaticProps } from 'next'
+import Head from 'next/head'
+import Link from 'next/link'
 import Cats from '@/components/Cats'
 import Layout from '@/components/Layout'
 import { getBreeds, getCategories, getCats } from '@/lib/catApi'
-import { Breed, Cat, Category } from '@/types'
-import { GetStaticProps } from 'next'
-import Head from 'next/head'
-import Link from 'next/link'
+import type { Breed, Cat, Category } from '@/types'
 
 const SITE = 'https://onlycats.icu'
 
@@ -54,7 +54,8 @@ export default function Home({ breeds, categories, initialCats }: Props) {
                 <meta name="twitter:image" content={ogImage} />
                 <meta name="twitter:image:alt" content="OnlyCats: free cat photos, breeds and funny cats" />
 
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+                {/* biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD, '<' escaped below */}
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
             </Head>
             <Layout>
                 <section className="section">

@@ -1,10 +1,10 @@
-import telegram from '@/img/telegram.png'
-import { Breed, Category } from '@/types'
 import axios from 'axios'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
+import telegram from '@/img/telegram.png'
+import type { Breed, Category } from '@/types'
 
 export default function Header() {
     const [categories, setCategories] = useState<Category[]>([])
@@ -14,26 +14,19 @@ export default function Header() {
     const router = useRouter()
 
     useEffect(() => {
-        getCategories()
-        getBreeds()
+        axios.get(`https://api.thecatapi.com/v1/categories?page=0&limit=15&api_key=${process.env.NEXT_PUBLIC_CAT_API}`).then((res) => {
+            setCategories(res.data)
+        })
+        axios.get(`https://api.thecatapi.com/v1/breeds?page=0&limit=100&api_key=${process.env.NEXT_PUBLIC_CAT_API}`).then((res) => {
+            setBreeds(res.data)
+        })
     }, [])
 
     // Close the mobile menu whenever the route changes.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: router.asPath is the trigger, not a value read inside
     useEffect(() => {
         setMenuOpen(false)
     }, [router.asPath])
-
-    const getCategories = () => {
-        axios.get('https://api.thecatapi.com/v1/categories?page=0&limit=15&api_key=' + process.env.NEXT_PUBLIC_CAT_API).then((res) => {
-            setCategories(res.data)
-        })
-    }
-
-    const getBreeds = () => {
-        axios.get('https://api.thecatapi.com/v1/breeds?page=0&limit=100&api_key=' + process.env.NEXT_PUBLIC_CAT_API).then((res) => {
-            setBreeds(res.data)
-        })
-    }
 
     return (
         <header className="header">
@@ -55,13 +48,13 @@ export default function Header() {
                     </button>
                 </div>
 
-                <div id="header-categories" className={'header__categories' + (menuOpen ? ' is-open' : '')}>
+                <div id="header-categories" className={`header__categories${menuOpen ? ' is-open' : ''}`}>
                     {categories.length > 0 && (
                         <nav aria-label="Categories">
                             <ul className="header__categories__list">
                                 {categories.map((cat: Category) => (
                                     <li key={cat.id}>
-                                        <Link href={'/category/' + cat.id} className={router.asPath === '/category/' + cat.id ? 'is-active' : ''}>
+                                        <Link href={`/category/${cat.id}`} className={router.asPath === `/category/${cat.id}` ? 'is-active' : ''}>
                                             {cat.name}
                                         </Link>
                                     </li>
@@ -82,10 +75,7 @@ export default function Header() {
                             <ul className="header__breeds__list">
                                 {breeds.map((breed: Breed) => (
                                     <li key={breed.id}>
-                                        <Link
-                                            href={'/breed/' + breed.id}
-                                            className={router.asPath === '/breed/' + breed.id ? 'is-active' : ''}
-                                        >
+                                        <Link href={`/breed/${breed.id}`} className={router.asPath === `/breed/${breed.id}` ? 'is-active' : ''}>
                                             {breed.name}
                                         </Link>
                                     </li>

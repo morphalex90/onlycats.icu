@@ -1,10 +1,10 @@
+import type { GetStaticProps } from 'next'
+import Head from 'next/head'
+import Link from 'next/link'
 import Cats from '@/components/Cats'
 import Layout from '@/components/Layout'
 import { getBreeds, getCategories, getCats } from '@/lib/catApi'
-import { Breed, Cat, Category } from '@/types'
-import { GetStaticProps } from 'next'
-import Head from 'next/head'
-import Link from 'next/link'
+import type { Breed, Cat, Category } from '@/types'
 
 const SITE = 'https://onlycats.icu'
 
@@ -16,7 +16,8 @@ type Props = {
 
 export default function Home({ breeds, categories, initialCats }: Props) {
     const title = 'OnlyCats: Free Cat Photos, Breeds & Funny Cats'
-    const description = 'Thousands of free cat photos in one place. Browse by breed or category, discover cat facts, and get a fresh set of cats on every click.'
+    const description =
+        'Thousands of free cat photos in one place. Browse by breed or category, discover cat facts, and get a fresh set of cats on every click.'
     const ogImage = `${SITE}/og-image.png`
 
     const jsonLd = {
@@ -53,7 +54,8 @@ export default function Home({ breeds, categories, initialCats }: Props) {
                 <meta name="twitter:image" content={ogImage} />
                 <meta name="twitter:image:alt" content="OnlyCats: free cat photos, breeds and funny cats" />
 
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+                {/* biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD, '<' escaped below */}
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
             </Head>
             <Layout>
                 <section className="section">
@@ -61,9 +63,8 @@ export default function Home({ breeds, categories, initialCats }: Props) {
                         <article className="content">
                             <h1 className="content__title">OnlyCats: all the cats you need</h1>
                             <p className="content__lead">
-                                Having a bad day? You are in the right place. OnlyCats is a free gallery of cat photos. Browse
-                                a specific cat breed, filter by category, or just hit &ldquo;Get new cats&rdquo; for an endless
-                                supply of good boys and girls.
+                                Having a bad day? You are in the right place. OnlyCats is a free gallery of cat photos. Browse a specific cat breed,
+                                filter by category, or just hit &ldquo;Get new cats&rdquo; for an endless supply of good boys and girls.
                             </p>
 
                             {breeds.length > 0 && (

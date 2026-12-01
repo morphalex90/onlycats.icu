@@ -9,8 +9,8 @@ const Masonry = dynamic(() => import('react-responsive-masonry').then((mod) => m
     ssr: false,
 })
 
-import { Cat } from '@/types'
 import Image from 'next/image'
+import type { Cat } from '@/types'
 
 type CatsProps = {
     category?: string | null
@@ -25,8 +25,8 @@ export default function Cats({ category = null, breed = null, initialCats = [] }
         axios
             .get(
                 'https://api.thecatapi.com/v1/images/search?page=0&limit=30' +
-                    (category != null ? '&category_ids=' + category : '') +
-                    (breed != null ? '&breed_ids=' + breed : ''),
+                    (category != null ? `&category_ids=${category}` : '') +
+                    (breed != null ? `&breed_ids=${breed}` : ''),
             )
             .then((res) => {
                 setCats(res.data)
@@ -35,9 +35,9 @@ export default function Cats({ category = null, breed = null, initialCats = [] }
 
     // Fallback: if the build-time fetch returned nothing (API error/rate-limit),
     // load cats on mount so the gallery is never empty.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: run once on mount only
     useEffect(() => {
         if (initialCats.length === 0) getCats()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     return (

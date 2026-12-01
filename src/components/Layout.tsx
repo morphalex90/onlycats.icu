@@ -1,6 +1,6 @@
+import { type ReactNode, useEffect, useState } from 'react'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import { ReactNode, useEffect, useState } from 'react'
 
 export default function Layout({ children }: { children: ReactNode }) {
     const [mainPadding, setMainPadding] = useState<number>(58)

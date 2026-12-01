@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { Breed, Category, Cat } from '@/types'
+import type { Breed, Cat, Category } from '@/types'
 
 const BASE = 'https://api.thecatapi.com/v1'
 

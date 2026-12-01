@@ -3,7 +3,6 @@
     top: 0;
     width: 100%;
     padding: 20px 0;
-    background: rgb(0, 0, 0);
     background: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
 
     &__container {
@@ -59,7 +58,7 @@
             background-color: #fff;
         }
 
-        &[aria-expanded='true'] &__bar {
+        &[aria-expanded="true"] &__bar {
             background-color: #ff1493;
         }
     }
@@ -153,6 +152,7 @@
                     // Keep readable black text on the pink pill instead of the
                     // global pink hover (which would be pink-on-pink).
                     &:hover {
+                        /* biome-ignore lint/complexity/noImportantStyles: override global link hover color */
                         color: #000 !important;
                         text-decoration: underline;
                     }

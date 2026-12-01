@@ -1,9 +1,9 @@
+import type { GetStaticPaths, GetStaticProps } from 'next'
+import Head from 'next/head'
 import Cats from '@/components/Cats'
 import Layout from '@/components/Layout'
 import { getBreed, getBreeds, getCats } from '@/lib/catApi'
-import { Breed, Cat } from '@/types'
-import { GetStaticPaths, GetStaticProps } from 'next'
-import Head from 'next/head'
+import type { Breed, Cat } from '@/types'
 
 const SITE = 'https://onlycats.icu'
 
@@ -27,9 +27,7 @@ const traits: { key: keyof Breed; label: string }[] = [
 export default function BreedPage({ breed, initialCats }: Props) {
     const url = `${SITE}/breed/${breed.id}`
     const title = `${breed.name} Cat: Photos, Temperament & Facts | OnlyCats`
-    const description =
-        breed.description?.slice(0, 155) ||
-        `Browse ${breed.name} cat photos and learn about their temperament, origin and care.`
+    const description = breed.description?.slice(0, 155) || `Browse ${breed.name} cat photos and learn about their temperament, origin and care.`
     const ogImage = initialCats[0]
     const imageAlt = `${breed.name} cat photo`
 
@@ -74,7 +72,8 @@ export default function BreedPage({ breed, initialCats }: Props) {
                     </>
                 )}
 
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+                {/* biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD, '<' escaped below */}
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
             </Head>
             <Layout>
                 <section className="section">
